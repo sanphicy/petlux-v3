@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在前往下载页面...</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+        #wx-tip { display: none; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="loading">正在跳转，请稍候...</div>
+    <div id="wx-tip">请点击右上角菜单，选择“在浏览器中打开”</div>
+
+    <script>
+        const iosUrl = "https://apps.apple.com/us/app/6787884801"; 
+        const androidUrl = "https://play.google.com/store/apps/details?id=com.petlux.v3"; 
+
+        function isWechat() {
+            return /MicroMessenger/i.test(navigator.userAgent);
+        }
+
+        function jump() {
+            if (isWechat()) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('wx-tip').style.display = 'block';
+                return;
+            }
+
+            const u = navigator.userAgent;
+            const isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+            const isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;
+
+            if (isiOS) {
+                window.location.href = iosUrl;
+            } else if (isAndroid) {
+                window.location.href = androidUrl;
+            } else {
+                alert("请在手机端打开此页面");
+            }
+        }
+
+        jump();
+    </script>
+</body>
+</html>
